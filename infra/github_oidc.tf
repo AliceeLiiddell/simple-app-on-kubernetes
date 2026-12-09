@@ -1,3 +1,7 @@
+locals {
+  github_repo_immutable_subject = "repo:${split("/", var.github_repo)[0]}@${var.github_owner_id}/${split("/", var.github_repo)[1]}@${var.github_repository_id}"
+}
+
 data "tls_certificate" "github" {
   url = "https://token.actions.githubusercontent.com"
 }
@@ -29,7 +33,9 @@ data "aws_iam_policy_document" "github_oidc_assume_role" {
       variable = "token.actions.githubusercontent.com:sub"
       values = [
         "repo:${var.github_repo}:ref:refs/heads/${var.github_branch}",
-        "repo:${var.github_repo}:pull_request"
+        "repo:${var.github_repo}:pull_request",
+        "${local.github_repo_immutable_subject}:ref:refs/heads/${var.github_branch}",
+        "${local.github_repo_immutable_subject}:pull_request"
       ]
     }
   }

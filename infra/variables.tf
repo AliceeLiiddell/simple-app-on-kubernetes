@@ -38,6 +38,18 @@ variable "github_repo" {
   description = "Formato owner/repo, por ejemplo: tu-usuario/simple-app-on-kubernetes"
 }
 
+variable "github_owner_id" {
+  type        = string
+  default     = "366742372"
+  description = "ID inmutable del owner de GitHub para subjects OIDC"
+}
+
+variable "github_repository_id" {
+  type        = string
+  default     = "1489476421"
+  description = "ID inmutable del repositorio de GitHub para subjects OIDC"
+}
+
 variable "github_branch" {
   type        = string
   default     = "main"
